@@ -11,37 +11,37 @@ model =  AutoModelForSequenceClassification.from_pretrained(model_name)
 
 classifier = pipeline('sentiment-analysis', tokenizer=tokenizer, model = model )
 
-result = classifier('the service is bad')
-print(result)
+# result = classifier('the service is bad')
+# print(result)
 
-# reviews = [
-#             'this service is good',
-#             'this product is too good','this product is very bad',
-#             'this mobile is amazing','I am happy with this purchase'
-# ]
+reviews = [
+            'this service is good',
+            'this product is too good','this product is very bad',
+            'this mobile is amazing','I am happy with this purchase'
+]
 
-# results = classifier(reviews)
+results = classifier(reviews)
 
-# print(results)
+print(results)
 
-# for review, result in zip(reviews, results):
-#     print(review , '-->'  , result)
+for review, result in zip(reviews, results):
+    print(review , '-->'  , result)
 
-# save_path = 'my_sentiment_model'
+save_path = 'my_sentiment_model'
 
-# model.save_pretrained(save_path)
-# tokenizer.save_pretrained(save_path)
+model.save_pretrained(save_path)
+tokenizer.save_pretrained(save_path)
 
-# print('model saved successfully')
+print('model saved successfully')
 
-# new_model = AutoModelForSequenceClassification.from_pretrained(save_path)
-# new_tokenizer = AutoTokenizer.from_pretrained(save_path)
+new_model = AutoModelForSequenceClassification.from_pretrained(save_path)
+new_tokenizer = AutoTokenizer.from_pretrained(save_path)
 
-# new_classifier= pipeline('sentiment-analysis', model = new_model, tokenizer= new_tokenizer)
+new_classifier= pipeline('sentiment-analysis', model = new_model, tokenizer= new_tokenizer)
 
-# new_review  = 'the service is bad'
+new_review  = 'the service is bad'
 
-# prediction = new_classifier(new_review)
+prediction = new_classifier(new_review)
 
-# print(prediction)
+print(prediction)
 
